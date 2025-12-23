@@ -1,12 +1,12 @@
 ## Bi-directional
 
-**Bi-directional** (dua arah) adalah sebuah desain relasi di mana kedua entitas saling mengetahui keberadaan satu sama lain.
+**Bi-directional** (dua arah) adalah sebuah desain relasi di mana kedua entity saling mengetahui keberadaan satu sama lain.
 
 ### Perbandingan Relasi
 
 | Fitur |	Uni-directional (Satu Arah) |	Bi-directional (Dua Arah) |
 | --- | --- | --- |
-| Navigasi Objek |	Hanya satu sisi (A → B)	| Kedua sisi (A ↔ B) |
+| Navigasi Objek |	Hanya satu sisi (A ➡️ B)	| Kedua sisi (A ↔️ B) |
 | Database |	Menggunakan 1 Foreign Key |	Menggunakan 1 Foreign Key (Sama) |
 | Kode Java |	Lebih sederhana	| Lebih kompleks (butuh sinkronisasi) |
 | Kemudahan Query |	Terbatas pada satu sisi	| Sangat fleksibel dari kedua sisi |
@@ -18,23 +18,23 @@ Sebagai contoh, jika Anda memiliki tabel Teacher (Guru) dan Class (Kelas):
 
 ### Perbedaan Visual
 
-** 1. Uni-directional (Hanya satu sisi yang punya referensi)**
+**1. Uni-directional (Hanya satu sisi yang punya referensi)**
 
 Di dalam kode Java, Anda hanya bisa melakukan ini:
 
-`myClass.getTeacher();` ✅
+* `myClass.getTeacher();` ✅
 
 Tapi Anda tidak bisa melakukan ini:
 
-`myTeacher.getClasses();` ❌ (Karena objek Teacher tidak menyimpan data kelas).
+* `myTeacher.getClasses();` ❌ (Karena objek Teacher tidak menyimpan data kelas).
 
-** 2. Bi-directional (Kedua sisi punya referensi)**
+**2. Bi-directional (Kedua sisi punya referensi)**
 
 Anda bisa melakukan keduanya:
 
-`myClass.getTeacher();` ✅
+* `myClass.getTeacher();` ✅
 
-`myTeacher.getClasses();` ✅ (Objek Teacher memiliki koleksi/list kelas).
+* `myTeacher.getClasses();` ✅ (Objek Teacher memiliki koleksi/list kelas).
 
 ### Contoh Implementasi Bi-directional (Hibernate)
 

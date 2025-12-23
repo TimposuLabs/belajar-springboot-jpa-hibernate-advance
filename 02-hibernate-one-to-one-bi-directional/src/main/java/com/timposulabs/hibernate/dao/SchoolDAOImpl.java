@@ -4,6 +4,8 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.timposulabs.hibernate.entity.Classes;
+import com.timposulabs.hibernate.entity.Teacher;
+
 import jakarta.persistence.EntityManager;
 
 @Repository
@@ -31,5 +33,11 @@ public class SchoolDAOImpl implements SchoolDAO {
 	@Transactional
 	public void deleteClassesById(Integer id) {
 		entityManager.remove(entityManager.find(Classes.class, id));	
+	}
+
+	@Override
+	@Transactional(readOnly = true)
+	public Teacher findTeacherById(Integer id) {
+		return entityManager.find(Teacher.class, id);
 	}
 }

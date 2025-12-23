@@ -24,7 +24,9 @@ public class Application {
 			
 //			findClasses(dao);
 			
-			deleteClasses(dao);
+//			deleteClasses(dao);
+			
+			findTeacher(dao);
 		};
 	}
 
@@ -46,5 +48,12 @@ public class Application {
 		Classes class12 = new Classes(null, "Kelas 11", teacher);
 		
 		dao.saveClasses(class12);
+	}
+	
+	private void findTeacher(SchoolDAO dao) {
+		Integer id = 2;
+		Teacher teacher = dao.findTeacherById(id);
+		System.out.println("Teacher found = " + teacher);
+		System.out.println("Teacher Class detail = " + teacher.getClasses());
 	}
 }

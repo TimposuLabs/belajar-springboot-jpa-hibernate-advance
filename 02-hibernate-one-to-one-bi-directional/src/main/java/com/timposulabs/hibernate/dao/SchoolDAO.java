@@ -1,6 +1,7 @@
 package com.timposulabs.hibernate.dao;
 
 import com.timposulabs.hibernate.entity.Classes;
+import com.timposulabs.hibernate.entity.Teacher;
 
 public interface SchoolDAO {
 
@@ -9,4 +10,6 @@ public interface SchoolDAO {
 	Classes findClassById(Integer id);
 	
 	void deleteClassesById(Integer id);
+	
+	Teacher findTeacherById(Integer id);
 }

@@ -1,10 +1,12 @@
 package com.timposulabs.hibernate.entity;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 
 @Entity
@@ -21,6 +23,9 @@ public class Teacher {
 	@Column(name = "last_name")
 	private String lastName;
 
+	@OneToOne(mappedBy = "teacher", cascade = CascadeType.ALL)
+	private Classes classes;
+	
 	public Teacher() {
 	}
 
@@ -52,6 +57,15 @@ public class Teacher {
 
 	public void setLastName(String lastName) {
 		this.lastName = lastName;
+	}
+	
+	public Classes getClasses() {
+		return classes;
+	}
+
+	public void setClasses(Classes classes) {
+		this.classes = classes;
+		classes.setTeacher(this);
 	}
 
 	@Override
