@@ -20,4 +20,16 @@ public class SchoolDAOImpl implements SchoolDAO {
 	public void saveClasses(Classes classes) {
 		entityManager.persist(classes);		
 	}
+	
+	@Override
+	@Transactional(readOnly = true)
+	public Classes findClassById(Integer id) {
+		return entityManager.find(Classes.class, id);
+	}
+	
+	@Override
+	@Transactional
+	public void deleteClassesById(Integer id) {
+		entityManager.remove(entityManager.find(Classes.class, id));	
+	}
 }

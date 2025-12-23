@@ -20,11 +20,27 @@ public class Application {
 	@Bean
 	public CommandLineRunner commandLineRunner(SchoolDAO dao) {
 		return runner -> {
-			createTeacher(dao);
+//			createClasses(dao);
+			
+//			findClasses(dao);
+			
+			deleteClasses(dao);
 		};
 	}
 
-	private void createTeacher(SchoolDAO dao) {
+	private void deleteClasses(SchoolDAO dao) {
+		Integer id = 1;
+		dao.deleteClassesById(id);
+		System.out.println("Classes deleted with id " + id);
+	}
+	
+	private void findClasses(SchoolDAO dao) {
+		Integer id = 1;
+		Classes classes = dao.findClassById(id);
+		System.out.println("Classes found = " + classes);
+	}
+
+	private void createClasses(SchoolDAO dao) {
 		Teacher teacher = new Teacher(null, "Andi", "Fahrum");
 		
 		Classes class12 = new Classes(null, "Kelas 11", teacher);
