@@ -1,5 +1,8 @@
 package com.timposulabs.hibernate.entity;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -7,6 +10,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 
@@ -25,6 +29,9 @@ public class Classes {
 	@JoinColumn(name = "teacher_id")
 	private Teacher teacher;
 	
+	@OneToMany(mappedBy = "classes", cascade = {CascadeType.DETACH, CascadeType.MERGE, CascadeType.PERSIST, CascadeType.REFRESH})
+	List<Student> students = new ArrayList<>();
+
 	public Classes() {		
 	}
 
@@ -33,7 +40,7 @@ public class Classes {
 		this.className = className;
 		this.teacher = teacher;
 	}
-
+	
 	public Integer getId() {
 		return id;
 	}
@@ -58,6 +65,27 @@ public class Classes {
 		this.teacher = teacher;
 	}
 
+	public List<Student> getStudents() {
+		return students;
+	}
+
+	public void setStudents(List<Student> students) {
+		this.students = students;
+	}
+
+	// menambah method 'add()' memastikan kedua sisi terhubung secara konsisten dalam memori Java dengan Bi-Direction
+	public void add(Student student) {
+		if (students == null) {
+			students = new ArrayList<>();			
+		}
+		students.add(student);
+		
+		if (student != null) {
+			student.setClasses(this);
+		}
+	}
+	
+	
 	@Override
 	public String toString() {
 		return "Class [id=" + id + ", className=" + className + ", teacher=" + teacher + "]";

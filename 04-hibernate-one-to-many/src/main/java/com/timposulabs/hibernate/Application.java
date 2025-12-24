@@ -7,6 +7,7 @@ import org.springframework.context.annotation.Bean;
 
 import com.timposulabs.hibernate.dao.SchoolDAO;
 import com.timposulabs.hibernate.entity.Classes;
+import com.timposulabs.hibernate.entity.Student;
 import com.timposulabs.hibernate.entity.Teacher;
 
 @SpringBootApplication
@@ -24,13 +25,34 @@ public class Application {
 			
 //			findClasses(dao);
 			
-			deleteClasses(dao);
+//			deleteClasses(dao);
 			
 //			findTeacher(dao);
 			
 //			deleteTeacher(dao); // delete bi-directional (Cascade ALL)
 			
+			createClassWithStudent(dao);
+			
 		};
+	}
+
+	private void createClassWithStudent(SchoolDAO dao) {
+		Teacher teacher = new Teacher(null, "Hatake", "Kakashi");
+		
+		Classes class10 = new Classes(null, "Kelas 10", teacher);
+		
+		Student naruto = new Student(null, "Uzumaki", "Naruto");
+		Student sasuke = new Student(null, "Uciha", "Sazuke");
+		Student sakura = new Student(null, "Haruno", "Sakura");
+		
+		class10.add(naruto);
+		class10.add(sasuke);
+		class10.add(sakura);
+		
+		dao.saveClasses(class10);
+		
+		System.out.println("Saved classes: " + class10);
+		System.out.println("List student: " + class10.getStudents());
 	}
 
 	private void deleteTeacher(SchoolDAO dao) {

@@ -1,54 +1,43 @@
-## Bi-directional
+## One to Many
 
-**Bi-directional** (dua arah) adalah sebuah desain relasi di mana kedua entity saling mengetahui keberadaan satu sama lain.
+Dalam relasi **One-to-Many** antara `Classes` (Satu/One) dan `Student` (Banyak/Many), pihak yang menggunakan atribut `mappedBy` adalah `Classes` (Sisi "`One`").
 
-### Perbandingan Relasi
+Berikut penjelasannya sesuai standar JPA/Hibernate:
 
-| Fitur |	Uni-directional (Satu Arah) |	Bi-directional (Dua Arah) |
-| --- | --- | --- |
-| Navigasi Objek |	Hanya satu sisi (A ➡️ B)	| Kedua sisi (A ↔️ B) |
-| Database |	Menggunakan 1 Foreign Key |	Menggunakan 1 Foreign Key (Sama) |
-| Kode Java |	Lebih sederhana	| Lebih kompleks (butuh sinkronisasi) |
-| Kemudahan Query |	Terbatas pada satu sisi	| Sangat fleksibel dari kedua sisi |
+###1. Kenapa Classes yang menggunakan `mappedBy`?
 
-Sebagai contoh, jika Anda memiliki tabel Teacher (Guru) dan Class (Kelas):
+Dalam aturan database relasional, `Foreign Key` (kolom kunci) selalu diletakkan di tabel yang "Banyak/Many" (`Student`). Karena tabel `Student` yang memegang kunci fisik di database, maka dalam kode Java:
 
-* **Uni-directional** (Satu Arah): Hanya Class yang tahu siapa Teacher-nya (lewat *Foreign Key*), tapi objek Teacher tidak punya daftar kelas yang ia ajar.
-* **Bi-directional** (Dua Arah): Class tahu siapa Teacher-nya, DAN Teacher juga punya daftar (List) kelas-kelas yang ia miliki.
+* `Student` disebut sebagai **Owner** (Pemilik Relasi).
+* `Classes` disebut sebagai **Inverse Side** (Sisi Referensi), sehingga ia harus menggunakan `mappedBy`.
 
-### Perbedaan Visual
+### Contoh Implementasi Tabel
 
-**1. Uni-directional (Hanya satu sisi yang punya referensi)**
+#### Sisi `Student` (Pemilik Relasi)
 
-Di dalam kode Java, Anda hanya bisa melakukan ini:
+Sisi ini yang mengelola kolom `class_id` di database.
 
-* `myClass.getTeacher();` ✅
+```
+@Entity
+public class Student {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-Tapi Anda tidak bisa melakukan ini:
+    private String name;
 
-* `myTeacher.getClasses();` ❌ (Karena objek Teacher tidak menyimpan data kelas).
+    @ManyToOne
+    @JoinColumn(name = "class_id") // Nama kolom Foreign Key di tabel student
+    private Classes classes;
+}
+```
 
-**2. Bi-directional (Kedua sisi punya referensi)**
+#### Sisi `Classes` (Yang Menggunakan `mappedBy`)
 
-Anda bisa melakukan keduanya:
-
-* `myClass.getTeacher();` ✅
-
-* `myTeacher.getClasses();` ✅ (Objek Teacher memiliki koleksi/list kelas).
-
-### Contoh Implementasi Bi-directional (Hibernate)
-
-Untuk membuat relasi dua arah di Hibernate, Anda harus menggunakan atribut `mappedBy`.
-
-Dalam skenario ini, satu Guru (Teacher) hanya bisa menjadi wali kelas di satu Kelas (Classes), dan satu Kelas hanya memiliki satu Guru sebagai wali kelasnya.
-
-**A. Sisi Owner (Classes)**
-
-Sisi ini yang memiliki kendali atas tabel database (memegang *Foreign Key*).
+Atribut `mappedBy` merujuk pada nama variabel `classes` yang ada di dalam class `Student`.
 
 ```java
 @Entity
-@Table(name = "classes")
 public class Classes {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -56,47 +45,20 @@ public class Classes {
 
     private String className;
 
-    @OneToOne
-    @JoinColumn(name = "teacher_id", referencedColumnName = "id")
-    private Teacher teacher; // Navigasi: Classes -> Teacher
+    // mappedBy = "classes" (merujuk ke field 'classes' di class Student)
+    @OneToMany(mappedBy = "classes", cascade = CascadeType.ALL)
+    private List<Student> students = new ArrayList<>();
 }
 ```
 
-**B. Sisi Non-Owning (Teacher)**
+### 3. Ringkasan Aturan `mappedBy`
 
-Sisi ini tidak membuat kolom baru di database, tetapi bisa memanggil data kelas melalui atribut `mappedBy`.
+| Posisi |	Entitas	 | Anotasi	Menggunakan `mappedBy`? |	Keterangan |
+| --- | --- | --- | --- |
+| **One**	| `Classes` |	`@OneToMany` |	**Ya**	| Memberitahu Hibernate bahwa relasi diatur oleh entity `Student`.|
+| **Many**	| `Student`	| `@ManyToOne`	| **Tidak** |	Menggunakan `@JoinColumn` karena ia pemilik `Foreign Key` secara fisik. |
 
-```java
-@Entity
-@Table(name = "teacher")
-public class Teacher {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+### Tips
 
-    private String name;
-
-    @OneToOne(mappedBy = "teacher") // Merujuk ke field 'teacher' di class Classes
-    private Classes classes; // Navigasi: Teacher -> Classes
-}
-```
-
-**C. Cara Penggunaan dalam Kode**
-
-```java
-Teacher guruBaru = new Teacher();
-guruBaru.setName("Pak Budi");
-
-Classes kelas10A = new Classes();
-kelas10A.setClassName("10-A");
-
-// Menghubungkan secara dua arah
-guruBaru.setClasses(kelas10A);
-
-session.persist(guruBaru);
-session.persist(kelas10A);
-```
-
-### Kesimpulan
-
-Gunakan relasi **Bi-directional** jika aplikasi Anda membutuhkan navigasi data yang intens dari kedua sisi entity. Jika hubungan hanya dibutuhkan satu arah (misal: Log Transaksi hanya butuh User, tapi User tidak perlu daftar semua lognya), lebih baik gunakan **Uni-directional** untuk menjaga kesederhanaan kode.
+* __Inisialisasi List :__ Selalu inisialisasi `List<Student> students = new ArrayList<>();` di sisi `Classes` untuk menghindari `NullPointerException`.
+* __Helper Method :__ Disarankan membuat method `addStudent(Student s)` di dalam entity `Classes` untuk memastikan kedua sisi terhubung secara konsisten dalam memori Java sebelum disimpan ke database menggunakan Spring Data JPA.
