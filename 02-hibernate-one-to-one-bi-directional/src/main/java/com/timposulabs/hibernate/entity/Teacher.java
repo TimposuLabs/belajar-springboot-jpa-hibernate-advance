@@ -65,7 +65,6 @@ public class Teacher {
 
 	public void setClasses(Classes classes) {
 		this.classes = classes;
-		classes.setTeacher(this);
 	}
 
 	@Override

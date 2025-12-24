@@ -9,9 +9,9 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.timposulabs</groupId>
-	<artifactId>01-hibernate-one-to-one</artifactId>
+	<artifactId>03-hibernate-one-to-one-bi-directional-cascade-delete</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>01-hibernate-one-to-one</name>
+	<name>03-hibernate-one-to-one-bi-directional-cascade-delete</name>
 	<description>Demo project for Spring Boot</description>
 	<url/>
 	<licenses>
