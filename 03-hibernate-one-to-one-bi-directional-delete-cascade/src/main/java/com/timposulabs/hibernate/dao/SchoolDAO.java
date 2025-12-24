@@ -12,4 +12,6 @@ public interface SchoolDAO {
 	void deleteClassesById(Integer id);
 	
 	Teacher findTeacherById(Integer id);
+	
+	void deleteTeacherById(Integer id);
 }

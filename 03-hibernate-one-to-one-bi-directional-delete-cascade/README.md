@@ -83,18 +83,6 @@ public class Teacher {
 
 **C. Cara Penggunaan dalam Kode**
 
-Untuk menjaga sinkronisasi data di kedua sisi (**Bi-directional**), sangat disarankan membuat **Helper Method**:
-
-```java
-// Di dalam class Teacher.java
-public void setClasses(Classes classes) {
-    this.classes = classes;
-    classes.setTeacher(this); // Memastikan sisi Classes juga tahu siapa gurunya
-}
-```
-
-**Contoh Eksekusi:**
-
 ```java
 Teacher guruBaru = new Teacher();
 guruBaru.setName("Pak Budi");

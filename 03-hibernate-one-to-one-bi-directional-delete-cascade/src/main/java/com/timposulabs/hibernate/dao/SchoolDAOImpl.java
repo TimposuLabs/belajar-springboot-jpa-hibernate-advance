@@ -32,12 +32,23 @@ public class SchoolDAOImpl implements SchoolDAO {
 	@Override
 	@Transactional
 	public void deleteClassesById(Integer id) {
-		entityManager.remove(entityManager.find(Classes.class, id));	
+		Classes classes = entityManager.find(Classes.class, id);
+		
+		// remove the associated object reference and break bi-directional link
+		classes.getTeacher().setClasses(null);
+				
+		entityManager.remove(classes);	
 	}
 
 	@Override
 	@Transactional(readOnly = true)
 	public Teacher findTeacherById(Integer id) {
 		return entityManager.find(Teacher.class, id);
+	}
+	
+	@Override
+	@Transactional
+	public void deleteTeacherById(Integer id) {
+		entityManager.remove(entityManager.find(Teacher.class, id));
 	}
 }

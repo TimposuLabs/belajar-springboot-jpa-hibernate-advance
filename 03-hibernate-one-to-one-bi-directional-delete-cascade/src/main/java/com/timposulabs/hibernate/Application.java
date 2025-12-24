@@ -24,14 +24,23 @@ public class Application {
 			
 //			findClasses(dao);
 			
-//			deleteClasses(dao);
+			deleteClasses(dao);
 			
-			findTeacher(dao);
+//			findTeacher(dao);
+			
+//			deleteTeacher(dao); // delete bi-directional (Cascade ALL)
+			
 		};
 	}
 
+	private void deleteTeacher(SchoolDAO dao) {
+		Integer id = 2;
+		dao.deleteTeacherById(id);
+		System.out.println("Teacher deleted with id " + id);		
+	}
+
 	private void deleteClasses(SchoolDAO dao) {
-		Integer id = 1;
+		Integer id = 3;
 		dao.deleteClassesById(id);
 		System.out.println("Classes deleted with id " + id);
 	}
@@ -43,9 +52,9 @@ public class Application {
 	}
 
 	private void createClasses(SchoolDAO dao) {
-		Teacher teacher = new Teacher(null, "Andi", "Fahrum");
+		Teacher teacher = new Teacher(null, "Inti", "Astuti");
 		
-		Classes class12 = new Classes(null, "Kelas 11", teacher);
+		Classes class12 = new Classes(null, "Kelas 12", teacher);
 		
 		dao.saveClasses(class12);
 	}

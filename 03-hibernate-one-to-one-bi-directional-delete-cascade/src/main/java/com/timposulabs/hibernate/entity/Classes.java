@@ -21,7 +21,7 @@ public class Classes {
 	@Column(name = "class_name")
 	private String className;
 	
-	@OneToOne(cascade = CascadeType.ALL)
+	@OneToOne(cascade = {CascadeType.DETACH, CascadeType.MERGE, CascadeType.PERSIST, CascadeType.REFRESH})
 	@JoinColumn(name = "teacher_id")
 	private Teacher teacher;
 	
