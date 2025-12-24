@@ -65,6 +65,10 @@ public class Teacher {
 
 	public void setClasses(Classes classes) {
 		this.classes = classes;
+		// Cek dulu apakah parameter classes tidak null sebelum memanggil method-nya
+		if (classes != null) {
+			classes.setTeacher(this); // Memastikan sisi Classes juga tahu siapa gurunya
+	    } 
 	}
 
 	@Override

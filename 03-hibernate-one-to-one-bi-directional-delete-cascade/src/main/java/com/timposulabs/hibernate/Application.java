@@ -40,7 +40,7 @@ public class Application {
 	}
 
 	private void deleteClasses(SchoolDAO dao) {
-		Integer id = 3;
+		Integer id = 2;
 		dao.deleteClassesById(id);
 		System.out.println("Classes deleted with id " + id);
 	}
