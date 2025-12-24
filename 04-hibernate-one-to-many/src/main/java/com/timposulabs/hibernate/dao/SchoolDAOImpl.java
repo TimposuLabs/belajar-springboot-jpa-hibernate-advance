@@ -1,0 +1,54 @@
+package com.timposulabs.hibernate.dao;
+
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.timposulabs.hibernate.entity.Classes;
+import com.timposulabs.hibernate.entity.Teacher;
+
+import jakarta.persistence.EntityManager;
+
+@Repository
+public class SchoolDAOImpl implements SchoolDAO {
+
+	private EntityManager entityManager;
+	
+	public SchoolDAOImpl(EntityManager entityManager) {
+		this.entityManager = entityManager;
+	}
+
+	@Override
+	@Transactional
+	public void saveClasses(Classes classes) {
+		entityManager.persist(classes);		
+	}
+	
+	@Override
+	@Transactional(readOnly = true)
+	public Classes findClassById(Integer id) {
+		return entityManager.find(Classes.class, id);
+	}
+	
+	@Override
+	@Transactional
+	public void deleteClassesById(Integer id) {
+		Classes classes = entityManager.find(Classes.class, id);
+		
+		// remove the associated object reference and break bi-directional link
+		classes.getTeacher().setClasses(null);
+				
+		entityManager.remove(classes);	
+	}
+
+	@Override
+	@Transactional(readOnly = true)
+	public Teacher findTeacherById(Integer id) {
+		return entityManager.find(Teacher.class, id);
+	}
+	
+	@Override
+	@Transactional
+	public void deleteTeacherById(Integer id) {
+		entityManager.remove(entityManager.find(Teacher.class, id));
+	}
+}
