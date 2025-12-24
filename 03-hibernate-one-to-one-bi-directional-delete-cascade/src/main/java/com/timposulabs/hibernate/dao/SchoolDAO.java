@@ -1,0 +1,15 @@
+package com.timposulabs.hibernate.dao;
+
+import com.timposulabs.hibernate.entity.Classes;
+import com.timposulabs.hibernate.entity.Teacher;
+
+public interface SchoolDAO {
+
+	void saveClasses(Classes classes);
+	
+	Classes findClassById(Integer id);
+	
+	void deleteClassesById(Integer id);
+	
+	Teacher findTeacherById(Integer id);
+}
