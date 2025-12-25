@@ -52,9 +52,18 @@ public class Application {
 			
 //			createStudentWithGrade(dao);
 			
-			findStudentAndGrade(dao);
+//			findStudentAndGrade(dao);
+			
+			deleteStudentAndGrade(dao);
 			
 		};
+	}
+
+	private void deleteStudentAndGrade(SchoolDAO dao) {
+		int id = 4;
+		
+		dao.deleteStudentById(id);
+		System.out.println("Delete Student by id = " + id);
 	}
 
 	private void findStudentAndGrade(SchoolDAO dao) {
