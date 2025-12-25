@@ -32,7 +32,7 @@ public class Classes {
 	
 	@OneToMany(
 			mappedBy = "classes",
-			fetch = FetchType.EAGER,
+			fetch = FetchType.LAZY,
 			cascade = {CascadeType.DETACH, CascadeType.MERGE, CascadeType.PERSIST, CascadeType.REFRESH})
 	List<Student> students = new ArrayList<>();
 

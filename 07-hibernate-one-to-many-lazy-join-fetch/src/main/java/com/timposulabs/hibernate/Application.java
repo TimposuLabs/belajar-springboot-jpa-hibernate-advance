@@ -37,8 +37,19 @@ public class Application {
 			
 //			findClassWithStudent(dao);		
 			
-			findStudentByClassesId(dao);
+//			findStudentByClassesId(dao);
+			
+			findClassesWithStudentsJoinFetch(dao);
 		};
+	}
+
+	private void findClassesWithStudentsJoinFetch(SchoolDAO dao) {
+		int id = 4;
+		
+		Classes classes = dao.findClassesByIdJoinFetch(id);
+		
+		System.out.println("Kelas: " + classes);
+		System.out.println("Daftar siswa: " + classes.getStudents());
 	}
 
 	private void findStudentByClassesId(SchoolDAO dao) {

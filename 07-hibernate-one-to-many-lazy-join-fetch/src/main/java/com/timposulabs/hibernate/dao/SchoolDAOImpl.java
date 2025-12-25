@@ -67,4 +67,17 @@ public class SchoolDAOImpl implements SchoolDAO {
 		
 		return student;
 	}
+	
+	@Override
+	@Transactional(readOnly = true)
+	public Classes findClassesByIdJoinFetch(Integer id) {
+		TypedQuery<Classes> query = entityManager.createQuery(
+				"SELECT c FROM Classes c JOIN FETCH c.students "
+				+ "WHERE c.id = :data", Classes.class);
+		query.setParameter("data", id);
+		
+		Classes kelas = query.getSingleResult();
+		
+		return kelas;
+	}
 }

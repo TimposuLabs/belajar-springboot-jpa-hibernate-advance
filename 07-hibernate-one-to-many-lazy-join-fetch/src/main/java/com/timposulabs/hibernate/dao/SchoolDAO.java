@@ -19,4 +19,6 @@ public interface SchoolDAO {
 	void deleteTeacherById(Integer id);
 	
 	List<Student> findStudentByClassId(Integer id);
+	
+	Classes findClassesByIdJoinFetch(Integer id);
 }
