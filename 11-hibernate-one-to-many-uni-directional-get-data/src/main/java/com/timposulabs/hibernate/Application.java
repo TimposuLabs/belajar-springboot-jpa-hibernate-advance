@@ -50,9 +50,19 @@ public class Application {
 //			
 //			deleteStudent(dao);
 			
-			createStudentWithGrade(dao);
+//			createStudentWithGrade(dao);
+			
+			findStudentAndGrade(dao);
 			
 		};
+	}
+
+	private void findStudentAndGrade(SchoolDAO dao) {
+		int id = 4;
+		Student student = dao.findStudentAndGradeByStudentId(id);
+		
+		System.out.println("Get Student= " + student);
+		System.out.println("Get Grade Student= " + student.getGrades());
 	}
 
 	private void createStudentWithGrade(SchoolDAO dao) {

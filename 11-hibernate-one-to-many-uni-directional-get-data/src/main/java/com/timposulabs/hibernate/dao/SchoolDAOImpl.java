@@ -118,4 +118,17 @@ public class SchoolDAOImpl implements SchoolDAO {
 	public void saveStudentWithGrade(Student student) {
 		entityManager.persist(student);
 	}
+	
+	@Override
+	@Transactional(readOnly = true)
+	public Student findStudentAndGradeByStudentId(Integer id) {
+		TypedQuery<Student> query = entityManager.createQuery(
+				"SELECT s FROM Student s "
+				+ "JOIN FETCH s.grades "
+				+ "WHERE s.id = :data", Student.class);
+		query.setParameter("data", id);
+		
+		Student student = query.getSingleResult();
+		return student;
+	}
 }

@@ -31,4 +31,7 @@ public interface SchoolDAO {
 	void deleteStudentById(Integer id);
 	
 	void saveStudentWithGrade(Student student);
+	
+	Student findStudentAndGradeByStudentId(Integer id);
+	
 }
