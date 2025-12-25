@@ -21,4 +21,10 @@ public interface SchoolDAO {
 	List<Student> findStudentByClassId(Integer id);
 	
 	Classes findClassesByIdJoinFetch(Integer id);
+	
+	void updateClasses(Classes classes);
+	
+	Student findStudentById(Integer id);
+	
+	void updateStudent(Student student);
 }

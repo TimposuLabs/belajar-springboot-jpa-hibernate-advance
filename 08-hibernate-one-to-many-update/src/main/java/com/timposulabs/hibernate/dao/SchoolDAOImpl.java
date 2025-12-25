@@ -82,4 +82,22 @@ public class SchoolDAOImpl implements SchoolDAO {
 		
 		return kelas;
 	}
+	
+	@Override
+	@Transactional
+	public void updateClasses(Classes classes) {
+		entityManager.merge(classes);	
+	}
+	
+	@Override
+	@Transactional(readOnly = true)
+	public Student findStudentById(Integer id) {
+		return entityManager.find(Student.class, id);
+	}
+	
+	@Override
+	@Transactional
+	public void updateStudent(Student student) {
+		entityManager.merge(student);
+	}
 }

@@ -39,8 +39,29 @@ public class Application {
 			
 //			findStudentByClassesId(dao);
 			
-			findClassesWithStudentsJoinFetch(dao);
+//			findClassesWithStudentsJoinFetch(dao);
+			
+			updateClasses(dao);
+			
+			updateStudent(dao);
 		};
+	}
+
+	private void updateStudent(SchoolDAO dao) {
+		int id = 3;
+		
+		Student student = dao.findStudentById(id);
+		student.setFirstName("Rock");
+		student.setLastName("Lee");
+		dao.updateStudent(student);
+	}
+
+	private void updateClasses(SchoolDAO dao) {
+		int id = 4;
+		
+		Classes classes = dao.findClassesByIdJoinFetch(id);
+		classes.setClassName("Kelas 12");
+		dao.updateClasses(classes);		
 	}
 
 	private void findClassesWithStudentsJoinFetch(SchoolDAO dao) {
