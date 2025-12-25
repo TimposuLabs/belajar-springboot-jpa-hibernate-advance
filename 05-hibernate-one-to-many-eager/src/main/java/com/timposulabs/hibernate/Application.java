@@ -31,9 +31,18 @@ public class Application {
 			
 //			deleteTeacher(dao); // delete bi-directional (Cascade ALL)
 			
-			createClassWithStudent(dao);
+//			createClassWithStudent(dao);
 			
+			findClassWithStudent(dao);			
 		};
+	}
+
+	private void findClassWithStudent(SchoolDAO dao) {
+		int id = 4;
+		Classes classes = dao.findClassById(id);
+		
+		System.out.println("Kelas: " + classes);
+		System.out.println("Daftar siswa: " + classes.getStudents());
 	}
 
 	private void createClassWithStudent(SchoolDAO dao) {
