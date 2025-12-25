@@ -4,7 +4,7 @@ Dalam relasi **One-to-Many** antara `Classes` (Satu/One) dan `Student` (Banyak/M
 
 Berikut penjelasannya sesuai standar JPA/Hibernate:
 
-###1. Kenapa Classes yang menggunakan `mappedBy`?
+### 1. Kenapa Classes yang menggunakan `mappedBy`?
 
 Dalam aturan database relasional, `Foreign Key` (kolom kunci) selalu diletakkan di tabel yang "Banyak/Many" (`Student`). Karena tabel `Student` yang memegang kunci fisik di database, maka dalam kode Java:
 
@@ -13,11 +13,11 @@ Dalam aturan database relasional, `Foreign Key` (kolom kunci) selalu diletakkan 
 
 ### Contoh Implementasi Tabel
 
-#### Sisi `Student` (Pemilik Relasi)
+* #### Sisi `Student` (Pemilik Relasi)
 
 Sisi ini yang mengelola kolom `class_id` di database.
 
-```
+```java
 @Entity
 public class Student {
     @Id
@@ -32,7 +32,7 @@ public class Student {
 }
 ```
 
-#### Sisi `Classes` (Yang Menggunakan `mappedBy`)
+* #### Sisi `Classes` (Yang Menggunakan `mappedBy`)
 
 Atribut `mappedBy` merujuk pada nama variabel `classes` yang ada di dalam class `Student`.
 
