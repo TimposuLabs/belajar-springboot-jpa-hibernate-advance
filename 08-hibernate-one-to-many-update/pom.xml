@@ -9,9 +9,9 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.timposulabs</groupId>
-	<artifactId>04-hibernate-one-to-many</artifactId>
+	<artifactId>08-hibernate-one-to-many-update</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>04-hibernate-one-to-many</name>
+	<name>08-hibernate-one-to-many-update</name>
 	<description>Demo project for Spring Boot</description>
 	<url/>
 	<licenses>
