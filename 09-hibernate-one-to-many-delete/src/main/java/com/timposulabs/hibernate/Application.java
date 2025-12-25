@@ -41,10 +41,20 @@ public class Application {
 			
 //			findClassesWithStudentsJoinFetch(dao);
 			
-			updateClasses(dao);
+//			updateClasses(dao);
+//			
+//			updateStudent(dao);
 			
-			updateStudent(dao);
+			deleteClasses(dao);
+			
+			deleteStudent(dao);
+			
 		};
+	}
+
+	private void deleteStudent(SchoolDAO dao) {
+		int id = 3;
+		dao.deleteStudentById(id);		
 	}
 
 	private void updateStudent(SchoolDAO dao) {
@@ -121,7 +131,7 @@ public class Application {
 	}
 
 	private void deleteClasses(SchoolDAO dao) {
-		Integer id = 3;
+		Integer id = 4;
 		dao.deleteClassesById(id);
 		System.out.println("Classes deleted with id " + id);
 	}

@@ -27,4 +27,6 @@ public interface SchoolDAO {
 	Student findStudentById(Integer id);
 	
 	void updateStudent(Student student);
+	
+	void deleteStudentById(Integer id);
 }
