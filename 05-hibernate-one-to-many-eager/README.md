@@ -17,7 +17,7 @@ Dalam aturan database relasional, `Foreign Key` (kolom kunci) selalu diletakkan 
 
 Sisi ini yang mengelola kolom `class_id` di database.
 
-```
+```java
 @Entity
 public class Student {
     @Id
