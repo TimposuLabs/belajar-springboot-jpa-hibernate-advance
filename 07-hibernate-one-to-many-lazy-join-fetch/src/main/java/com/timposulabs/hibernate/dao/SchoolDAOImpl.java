@@ -72,7 +72,9 @@ public class SchoolDAOImpl implements SchoolDAO {
 	@Transactional(readOnly = true)
 	public Classes findClassesByIdJoinFetch(Integer id) {
 		TypedQuery<Classes> query = entityManager.createQuery(
-				"SELECT c FROM Classes c JOIN FETCH c.students "
+				"SELECT c FROM Classes c "
+				+ "JOIN FETCH c.students "
+				+ "JOIN FETCH c.teacher " // multiple join fetch
 				+ "WHERE c.id = :data", Classes.class);
 		query.setParameter("data", id);
 		
