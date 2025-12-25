@@ -1,0 +1,186 @@
+package com.timposulabs.hibernate;
+
+import java.util.List;
+
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.annotation.Bean;
+
+import com.timposulabs.hibernate.dao.SchoolDAO;
+import com.timposulabs.hibernate.entity.Classes;
+import com.timposulabs.hibernate.entity.Grade;
+import com.timposulabs.hibernate.entity.Student;
+import com.timposulabs.hibernate.entity.Teacher;
+
+@SpringBootApplication
+public class Application {
+
+	public static void main(String[] args) {
+		SpringApplication.run(Application.class, args);
+	}
+
+	// Bean ini akan dieksekusi di command line
+	@Bean
+	public CommandLineRunner commandLineRunner(SchoolDAO dao) {
+		return runner -> {
+//			createClasses(dao);
+			
+//			findClasses(dao);
+			
+//			deleteClasses(dao);
+			
+//			findTeacher(dao);
+			
+//			deleteTeacher(dao); // delete bi-directional (Cascade ALL)
+			
+//			createClassWithStudent(dao);
+			
+//			findClassWithStudent(dao);		
+			
+//			findStudentByClassesId(dao);
+			
+//			findClassesWithStudentsJoinFetch(dao);
+			
+//			updateClasses(dao);
+//			
+//			updateStudent(dao);
+			
+//			deleteClasses(dao);
+//			
+//			deleteStudent(dao);
+			
+//			createStudentWithGrade(dao);
+			
+			findStudentAndGrade(dao);
+			
+		};
+	}
+
+	private void findStudentAndGrade(SchoolDAO dao) {
+		int id = 4;
+		Student student = dao.findStudentAndGradeByStudentId(id);
+		
+		System.out.println("Get Student= " + student);
+		System.out.println("Get Grade Student= " + student.getGrades());
+	}
+
+	private void createStudentWithGrade(SchoolDAO dao) {
+		Student student = new Student(null, "Shino", "Aburame");
+		
+		student.addGrade(new Grade(null, "Matematika", 80.5));
+		student.addGrade(new Grade(null, "Pendidikan Jasmani", 87.5));
+		student.addGrade(new Grade(null, "Biologi", 90.2));
+	
+		dao.saveStudentWithGrade(student);
+		
+		System.out.println("Saved Student");
+		System.out.println("Student: " + student);
+		System.out.println("Grade: " + student.getGrades());
+	}
+
+	private void deleteStudent(SchoolDAO dao) {
+		int id = 3;
+		dao.deleteStudentById(id);		
+	}
+
+	private void updateStudent(SchoolDAO dao) {
+		int id = 3;
+		
+		Student student = dao.findStudentById(id);
+		student.setFirstName("Rock");
+		student.setLastName("Lee");
+		dao.updateStudent(student);
+	}
+
+	private void updateClasses(SchoolDAO dao) {
+		int id = 4;
+		
+		Classes classes = dao.findClassesByIdJoinFetch(id);
+		classes.setClassName("Kelas 12");
+		dao.updateClasses(classes);		
+	}
+
+	private void findClassesWithStudentsJoinFetch(SchoolDAO dao) {
+		int id = 4;
+		
+		Classes classes = dao.findClassesByIdJoinFetch(id);
+		
+		System.out.println("Kelas: " + classes);
+		System.out.println("Daftar siswa: " + classes.getStudents());
+	}
+
+	private void findStudentByClassesId(SchoolDAO dao) {
+		int id = 4;
+		Classes classes = dao.findClassById(id);
+		
+		System.out.println("Kelas: " + classes);
+		System.out.println("Daftar siswa: " + classes.getStudents());	
+		
+		// find student by classes
+		List<Student> students = dao.findStudentByClassId(id);
+		classes.setStudents(students);
+		
+		System.out.println("Menampilkan siswa berdasarkan id Kelas: " + id + ", :" + classes.getStudents());
+	}
+
+	private void findClassWithStudent(SchoolDAO dao) {
+		int id = 4;
+		Classes classes = dao.findClassById(id);
+		
+		System.out.println("Kelas: " + classes);
+		System.out.println("Daftar siswa: " + classes.getStudents());
+	}
+
+	private void createClassWithStudent(SchoolDAO dao) {
+		Teacher teacher = new Teacher(null, "Hatake", "Kakashi");
+		
+		Classes class10 = new Classes(null, "Kelas 10", teacher);
+		
+		Student naruto = new Student(null, "Uzumaki", "Naruto");
+		Student sasuke = new Student(null, "Uciha", "Sazuke");
+		Student sakura = new Student(null, "Haruno", "Sakura");
+		
+		class10.add(naruto);
+		class10.add(sasuke);
+		class10.add(sakura);
+		
+		dao.saveClasses(class10);
+		
+		System.out.println("Saved classes: " + class10);
+		System.out.println("List student: " + class10.getStudents());
+	}
+
+	private void deleteTeacher(SchoolDAO dao) {
+		Integer id = 2;
+		dao.deleteTeacherById(id);
+		System.out.println("Teacher deleted with id " + id);		
+	}
+
+	private void deleteClasses(SchoolDAO dao) {
+		Integer id = 4;
+		dao.deleteClassesById(id);
+		System.out.println("Classes deleted with id " + id);
+	}
+	
+	private void findClasses(SchoolDAO dao) {
+		Integer id = 1;
+		Classes classes = dao.findClassById(id);
+		System.out.println("Classes found = " + classes);
+	}
+
+	private void createClasses(SchoolDAO dao) {
+		Teacher teacher = new Teacher(null, "Inti", "Astuti");
+		
+		Classes class12 = new Classes(null, "Kelas 12", teacher);
+		
+		dao.saveClasses(class12);
+	}
+	
+	private void findTeacher(SchoolDAO dao) {
+		Integer id = 2;
+		Teacher teacher = dao.findTeacherById(id);
+		System.out.println("Teacher found = " + teacher);
+		System.out.println("Teacher Class detail = " + teacher.getClasses());
+	}
+}
