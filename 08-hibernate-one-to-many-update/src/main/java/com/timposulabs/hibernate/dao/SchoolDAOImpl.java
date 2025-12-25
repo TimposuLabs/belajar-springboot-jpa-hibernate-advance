@@ -1,0 +1,85 @@
+package com.timposulabs.hibernate.dao;
+
+import java.util.List;
+
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.timposulabs.hibernate.entity.Classes;
+import com.timposulabs.hibernate.entity.Student;
+import com.timposulabs.hibernate.entity.Teacher;
+
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
+
+@Repository
+public class SchoolDAOImpl implements SchoolDAO {
+
+	private EntityManager entityManager;
+	
+	public SchoolDAOImpl(EntityManager entityManager) {
+		this.entityManager = entityManager;
+	}
+
+	@Override
+	@Transactional
+	public void saveClasses(Classes classes) {
+		entityManager.persist(classes);		
+	}
+	
+	@Override
+	@Transactional(readOnly = true)
+	public Classes findClassById(Integer id) {
+		return entityManager.find(Classes.class, id);
+	}
+	
+	@Override
+	@Transactional
+	public void deleteClassesById(Integer id) {
+		Classes classes = entityManager.find(Classes.class, id);
+		
+		// remove the associated object reference and break bi-directional link
+		classes.getTeacher().setClasses(null);
+				
+		entityManager.remove(classes);	
+	}
+
+	@Override
+	@Transactional(readOnly = true)
+	public Teacher findTeacherById(Integer id) {
+		return entityManager.find(Teacher.class, id);
+	}
+	
+	@Override
+	@Transactional
+	public void deleteTeacherById(Integer id) {
+		entityManager.remove(entityManager.find(Teacher.class, id));
+	}
+	
+	@Override
+	@Transactional(readOnly = true)
+	public List<Student> findStudentByClassId(Integer id) {
+		TypedQuery<Student> query = entityManager.createQuery(
+					"FROM Student where classes.id = :data", Student.class);
+		query.setParameter("data", id);
+		
+		List<Student> student = query.getResultList();
+		
+		return student;
+	}
+	
+	@Override
+	@Transactional(readOnly = true)
+	public Classes findClassesByIdJoinFetch(Integer id) {
+		TypedQuery<Classes> query = entityManager.createQuery(
+				"SELECT c FROM Classes c "
+				+ "JOIN FETCH c.students "
+				+ "JOIN FETCH c.teacher " // multiple join fetch
+				+ "WHERE c.id = :data", Classes.class);
+		query.setParameter("data", id);
+		
+		Classes kelas = query.getSingleResult();
+		
+		return kelas;
+	}
+}
