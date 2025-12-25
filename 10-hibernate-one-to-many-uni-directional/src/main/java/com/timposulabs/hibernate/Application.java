@@ -9,6 +9,7 @@ import org.springframework.context.annotation.Bean;
 
 import com.timposulabs.hibernate.dao.SchoolDAO;
 import com.timposulabs.hibernate.entity.Classes;
+import com.timposulabs.hibernate.entity.Grade;
 import com.timposulabs.hibernate.entity.Student;
 import com.timposulabs.hibernate.entity.Teacher;
 
@@ -45,11 +46,27 @@ public class Application {
 //			
 //			updateStudent(dao);
 			
-			deleteClasses(dao);
+//			deleteClasses(dao);
+//			
+//			deleteStudent(dao);
 			
-			deleteStudent(dao);
+			createStudentWithGrade(dao);
 			
 		};
+	}
+
+	private void createStudentWithGrade(SchoolDAO dao) {
+		Student student = new Student(null, "Shino", "Aburame");
+		
+		student.addGrade(new Grade(null, "Matematika", 80.5));
+		student.addGrade(new Grade(null, "Pendidikan Jasmani", 87.5));
+		student.addGrade(new Grade(null, "Biologi", 90.2));
+	
+		dao.saveStudentWithGrade(student);
+		
+		System.out.println("Saved Student");
+		System.out.println("Student: " + student);
+		System.out.println("Grade: " + student.getGrades());
 	}
 
 	private void deleteStudent(SchoolDAO dao) {

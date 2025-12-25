@@ -88,8 +88,7 @@ public class Classes {
 			student.setClasses(this);
 		}
 	}
-	
-	
+		
 	@Override
 	public String toString() {
 		return "Class [id=" + id + ", className=" + className + ", teacher=" + teacher + "]";

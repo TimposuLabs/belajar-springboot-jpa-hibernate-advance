@@ -4,7 +4,7 @@ Dalam relasi **One-to-Many** antara `Classes` (Satu/One) dan `Student` (Banyak/M
 
 Berikut penjelasannya sesuai standar JPA/Hibernate:
 
-###1. Kenapa Classes yang menggunakan `mappedBy`?
+### 1. Kenapa Classes yang menggunakan `mappedBy`?
 
 Dalam aturan database relasional, `Foreign Key` (kolom kunci) selalu diletakkan di tabel yang "Banyak/Many" (`Student`). Karena tabel `Student` yang memegang kunci fisik di database, maka dalam kode Java:
 

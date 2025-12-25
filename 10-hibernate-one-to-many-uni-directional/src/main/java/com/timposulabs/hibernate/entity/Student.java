@@ -1,13 +1,18 @@
 package com.timposulabs.hibernate.entity;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 @Entity
@@ -27,6 +32,12 @@ public class Student {
 	@ManyToOne(cascade = {CascadeType.DETACH, CascadeType.MERGE, CascadeType.PERSIST, CascadeType.REFRESH})
 	@JoinColumn(name = "class_id")
 	private Classes classes;
+	
+	@OneToMany(
+			fetch = FetchType.LAZY,
+			mappedBy = "student",
+			cascade = CascadeType.ALL)
+	private List<Grade> grades = new ArrayList<>();
 	
 	public Student() {		
 	}
@@ -69,6 +80,26 @@ public class Student {
 		this.classes = classes;
 	}
 
+	public List<Grade> getGrades() {
+		return grades;
+	}
+
+	public void setGrades(List<Grade> grades) {
+		this.grades = grades;
+	}
+
+	public void addGrade(Grade grade) {
+		if (grades == null) {
+			grades = new ArrayList<>();
+		}
+		
+		grades.add(grade);
+		
+		if (grade != null) {
+			grade.setStudent(this);
+		}
+	}
+	
 	@Override
 	public String toString() {
 		return "Student [id=" + id + ", firstName=" + firstName + ", lastName=" + lastName + "]";

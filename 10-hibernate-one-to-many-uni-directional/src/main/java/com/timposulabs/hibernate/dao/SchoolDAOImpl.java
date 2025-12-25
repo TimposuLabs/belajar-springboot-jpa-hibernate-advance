@@ -112,4 +112,10 @@ public class SchoolDAOImpl implements SchoolDAO {
 	public void deleteStudentById(Integer id) {
 		entityManager.remove(entityManager.find(Student.class, id));	
 	}
+	
+	@Override
+	@Transactional
+	public void saveStudentWithGrade(Student student) {
+		entityManager.persist(student);
+	}
 }

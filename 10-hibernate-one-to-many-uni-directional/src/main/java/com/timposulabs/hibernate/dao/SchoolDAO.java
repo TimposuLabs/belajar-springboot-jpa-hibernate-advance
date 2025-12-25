@@ -29,4 +29,6 @@ public interface SchoolDAO {
 	void updateStudent(Student student);
 	
 	void deleteStudentById(Integer id);
+	
+	void saveStudentWithGrade(Student student);
 }
