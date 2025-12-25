@@ -1,5 +1,7 @@
 package com.timposulabs.hibernate;
 
+import java.util.List;
+
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -33,8 +35,24 @@ public class Application {
 			
 //			createClassWithStudent(dao);
 			
-			findClassWithStudent(dao);			
+//			findClassWithStudent(dao);		
+			
+			findStudentByClassesId(dao);
 		};
+	}
+
+	private void findStudentByClassesId(SchoolDAO dao) {
+		int id = 4;
+		Classes classes = dao.findClassById(id);
+		
+		System.out.println("Kelas: " + classes);
+		System.out.println("Daftar siswa: " + classes.getStudents());	
+		
+		// find student by classes
+		List<Student> students = dao.findStudentByClassId(id);
+		classes.setStudents(students);
+		
+		System.out.println("Menampilkan siswa berdasarkan id Kelas: " + id + ", :" + classes.getStudents());
 	}
 
 	private void findClassWithStudent(SchoolDAO dao) {

@@ -1,12 +1,16 @@
 package com.timposulabs.hibernate.dao;
 
+import java.util.List;
+
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.timposulabs.hibernate.entity.Classes;
+import com.timposulabs.hibernate.entity.Student;
 import com.timposulabs.hibernate.entity.Teacher;
 
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 
 @Repository
 public class SchoolDAOImpl implements SchoolDAO {
@@ -50,5 +54,17 @@ public class SchoolDAOImpl implements SchoolDAO {
 	@Transactional
 	public void deleteTeacherById(Integer id) {
 		entityManager.remove(entityManager.find(Teacher.class, id));
+	}
+	
+	@Override
+	@Transactional(readOnly = true)
+	public List<Student> findStudentByClassId(Integer id) {
+		TypedQuery<Student> query = entityManager.createQuery(
+					"FROM Student where classes.id = :data", Student.class);
+		query.setParameter("data", id);
+		
+		List<Student> student = query.getResultList();
+		
+		return student;
 	}
 }
