@@ -42,5 +42,7 @@ public interface SchoolDAO {
 	Student findStudentAndCourseByStudentId(Integer id);
 	
 	Course findCourseAndStudentByCourseId(Integer id);
+
+	void update(Course course);
 	
 }

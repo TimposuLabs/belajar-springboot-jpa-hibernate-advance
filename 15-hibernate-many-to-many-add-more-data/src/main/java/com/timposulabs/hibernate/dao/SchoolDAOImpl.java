@@ -172,4 +172,10 @@ public class SchoolDAOImpl implements SchoolDAO {
 		
 		return course;
 	}
+	
+	@Override
+	@Transactional
+	public void update(Course course) {
+		entityManager.merge(course);		
+	}
 }

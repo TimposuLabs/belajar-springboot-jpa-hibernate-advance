@@ -59,10 +59,29 @@ public class Application {
 			
 //			createStudentAndCourse(dao);
 			
-			findStudentAndCourse(dao);
+//			findStudentAndCourse(dao);
+//			
+//			findCourseAndStudent(dao);
 			
-			findCourseAndStudent(dao);
+			addMoreStudentForCourse(dao);
+			
 		};
+	}
+
+	private void addMoreStudentForCourse(SchoolDAO dao) {
+		int id = 3;
+		Course course = dao.findCourseAndStudentByCourseId(id);
+		
+		Student student1 = new Student("Ibnu", "Jamil");
+		Student student2 = new Student("Tora", "Sudiro");
+		
+		course.addStudent(student1);
+		course.addStudent(student2);
+		
+		dao.update(course);
+		
+		System.out.println("Update course: " + course);
+		System.out.println("Student of course: " + course.getStudents());
 	}
 
 	private void findCourseAndStudent(SchoolDAO dao) {
