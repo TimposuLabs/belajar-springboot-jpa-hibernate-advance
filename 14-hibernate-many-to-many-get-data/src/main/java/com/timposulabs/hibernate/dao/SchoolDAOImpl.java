@@ -144,4 +144,18 @@ public class SchoolDAOImpl implements SchoolDAO {
 	public void saveCourse(Course course) {
 		entityManager.persist(course);
 	}
+	
+	@Override
+	@Transactional(readOnly = true)
+	public Student findStudentAndCourseByStudentId(Integer id) {
+		TypedQuery<Student> query = entityManager.createQuery(
+				"SELECT s FROM Student s "
+				+ "JOIN FETCH s.courses "
+				+ "WHERE s.id = :id", Student.class);
+		query.setParameter("id", id);
+		
+		Student student = query.getSingleResult();
+		
+		return student;
+	}
 }
