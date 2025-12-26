@@ -6,6 +6,7 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.timposulabs.hibernate.entity.Classes;
+import com.timposulabs.hibernate.entity.Course;
 import com.timposulabs.hibernate.entity.Student;
 import com.timposulabs.hibernate.entity.Teacher;
 
@@ -116,7 +117,7 @@ public class SchoolDAOImpl implements SchoolDAO {
 	@Override
 	@Transactional
 	public void saveStudentWithGrade(Student student) {
-		entityManager.persist(student);
+		entityManager.merge(student);
 	}
 	
 	@Override
@@ -130,5 +131,17 @@ public class SchoolDAOImpl implements SchoolDAO {
 		
 		Student student = query.getSingleResult();
 		return student;
+	}
+	
+	@Override
+	@Transactional
+	public void saveStudent(Student student) {
+		entityManager.persist(student);
+	}
+	
+	@Override
+	@Transactional
+	public void saveCourse(Course course) {
+		entityManager.persist(course);
 	}
 }

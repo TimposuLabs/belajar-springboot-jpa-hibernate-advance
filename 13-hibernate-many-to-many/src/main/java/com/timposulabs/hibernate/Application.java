@@ -9,6 +9,7 @@ import org.springframework.context.annotation.Bean;
 
 import com.timposulabs.hibernate.dao.SchoolDAO;
 import com.timposulabs.hibernate.entity.Classes;
+import com.timposulabs.hibernate.entity.Course;
 import com.timposulabs.hibernate.entity.Grade;
 import com.timposulabs.hibernate.entity.Student;
 import com.timposulabs.hibernate.entity.Teacher;
@@ -56,9 +57,24 @@ public class Application {
 			
 //			deleteStudentAndGrade(dao);
 			
-			
+			createStudentAndCourse(dao);
 			
 		};
+	}
+
+	private void createStudentAndCourse(SchoolDAO dao) {
+		Student student1 = new Student("Abu", "Nawas");
+		
+		Course course1 = new Course("Bahasa Arab");
+		Course course2 = new Course("Sejarah");
+		
+		student1.addCourse(course1);
+		student1.addCourse(course2);
+		
+		dao.saveStudent(student1);
+		
+		System.out.println("Save Student 1  = " + student1);
+		System.out.println("Student 1 Course= " + student1.getCourses());
 	}
 
 	private void deleteStudentAndGrade(SchoolDAO dao) {
@@ -77,7 +93,7 @@ public class Application {
 	}
 
 	private void createStudentWithGrade(SchoolDAO dao) {
-		Student student = new Student(null, "Shino", "Aburame");
+		Student student = new Student("Shino", "Aburame");
 		
 		student.addGrade(new Grade(null, "Matematika", 80.5));
 		student.addGrade(new Grade(null, "Pendidikan Jasmani", 87.5));
@@ -148,9 +164,9 @@ public class Application {
 		
 		Classes class10 = new Classes(null, "Kelas 10", teacher);
 		
-		Student naruto = new Student(null, "Uzumaki", "Naruto");
-		Student sasuke = new Student(null, "Uciha", "Sazuke");
-		Student sakura = new Student(null, "Haruno", "Sakura");
+		Student naruto = new Student("Uzumaki", "Naruto");
+		Student sasuke = new Student("Uciha", "Sazuke");
+		Student sakura = new Student("Haruno", "Sakura");
 		
 		class10.add(naruto);
 		class10.add(sasuke);

@@ -3,6 +3,7 @@ package com.timposulabs.hibernate.dao;
 import java.util.List;
 
 import com.timposulabs.hibernate.entity.Classes;
+import com.timposulabs.hibernate.entity.Course;
 import com.timposulabs.hibernate.entity.Student;
 import com.timposulabs.hibernate.entity.Teacher;
 
@@ -33,5 +34,9 @@ public interface SchoolDAO {
 	void saveStudentWithGrade(Student student);
 	
 	Student findStudentAndGradeByStudentId(Integer id);
+	
+	void saveStudent(Student student);
+	
+	void saveCourse(Course course);
 	
 }

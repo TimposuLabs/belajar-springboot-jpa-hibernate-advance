@@ -1,7 +1,9 @@
 package com.timposulabs.hibernate.entity;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
@@ -11,6 +13,8 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
@@ -39,11 +43,19 @@ public class Student {
 			cascade = CascadeType.ALL)
 	private List<Grade> grades = new ArrayList<>();
 	
+	@ManyToMany(
+			fetch = FetchType.LAZY,
+			cascade = {CascadeType.DETACH, CascadeType.MERGE, CascadeType.PERSIST, CascadeType.REFRESH})
+	@JoinTable(
+			name = "course_student",
+			joinColumns = @JoinColumn(name = "student_id"),
+			inverseJoinColumns = @JoinColumn(name = "course_id"))
+	private Set<Course> courses = new HashSet<>();
+	
 	public Student() {		
 	}
 
-	public Student(Integer id, String firstName, String lastName) {
-		this.id = id;
+	public Student(String firstName, String lastName) {
 		this.firstName = firstName;
 		this.lastName = lastName;
 	}
@@ -100,6 +112,27 @@ public class Student {
 		}
 	}
 	
+	public Set<Course> getCourses() {
+		return courses;
+	}
+
+	public void setCourses(Set<Course> courses) {
+		this.courses = courses;
+	}
+	
+	public void addCourse(Course course) {
+		if (course == null) return;
+		
+		if (courses == null) {
+			courses = new HashSet<>();
+		}
+		
+		if (!courses.contains(course)) {
+			courses.add(course);
+			course.addStudent(this);
+		}
+	}
+
 	@Override
 	public String toString() {
 		return "Student [id=" + id + ", firstName=" + firstName + ", lastName=" + lastName + "]";
