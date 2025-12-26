@@ -63,7 +63,9 @@ public class Application {
 //			
 //			findCourseAndStudent(dao);
 			
-			addMoreStudentForCourse(dao);
+//			addMoreStudentForCourse(dao);
+			
+			deleteStudent(dao);
 			
 		};
 	}
