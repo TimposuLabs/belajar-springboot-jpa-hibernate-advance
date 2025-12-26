@@ -1,6 +1,7 @@
 package com.timposulabs.hibernate.dao;
 
 import java.util.List;
+import java.util.Set;
 
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -177,5 +178,23 @@ public class SchoolDAOImpl implements SchoolDAO {
 	@Transactional
 	public void update(Course course) {
 		entityManager.merge(course);		
+	}
+	
+	@Override
+	@Transactional
+	public void deleteCourseById(Integer id) {
+		Course course = entityManager.find(Course.class, id);
+		
+		if (course != null) {
+			// get a student
+			Set<Student> students = course.getStudents();
+			
+			// break association
+			for (Student student : students) {
+				student.getCourses().remove(course);
+			}
+		
+			entityManager.remove(course);
+		}
 	}
 }

@@ -65,9 +65,16 @@ public class Application {
 			
 //			addMoreStudentForCourse(dao);
 			
-			deleteStudent(dao);
+//			deleteStudent(dao);
+			
+			deleteCourse(dao);
 			
 		};
+	}
+
+	private void deleteCourse(SchoolDAO dao) {
+		int id = 3;
+		dao.deleteCourseById(id);
 	}
 
 	private void addMoreStudentForCourse(SchoolDAO dao) {

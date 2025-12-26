@@ -45,4 +45,6 @@ public interface SchoolDAO {
 
 	void update(Course course);
 	
+	void deleteCourseById(Integer id);
+	
 }
