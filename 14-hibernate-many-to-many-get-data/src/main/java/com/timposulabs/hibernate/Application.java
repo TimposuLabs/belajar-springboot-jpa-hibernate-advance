@@ -61,7 +61,16 @@ public class Application {
 			
 			findStudentAndCourse(dao);
 			
+			findCourseAndStudent(dao);
 		};
+	}
+
+	private void findCourseAndStudent(SchoolDAO dao) {
+		int id = 5;
+		Course course = dao.findCourseAndStudentByCourseId(id);
+		
+		System.out.println("Load course: " + course);
+		System.out.println("student of course: : " + course.getStudents());
 	}
 
 	private void findStudentAndCourse(SchoolDAO dao) {
