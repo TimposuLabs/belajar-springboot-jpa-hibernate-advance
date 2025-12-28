@@ -24,8 +24,18 @@ public class Application {
 			
 //			findClasses(dao);
 			
-			deleteClasses(dao);
+			updateClasses(dao);
+			
+//			deleteClasses(dao);
 		};
+	}
+
+	private void updateClasses(SchoolDAO dao) {
+		Integer id = 1;
+		Classes classes = dao.findClassById(id);
+		
+		classes.setClassName("Kelas 9");
+		dao.updateClasses(classes);
 	}
 
 	private void deleteClasses(SchoolDAO dao) {
@@ -41,9 +51,10 @@ public class Application {
 	}
 
 	private void createClasses(SchoolDAO dao) {
-		Teacher teacher = new Teacher(null, "Andi", "Fahrum");
+		Teacher teacher = new Teacher("Andi", "Fahrum");
 		
-		Classes class12 = new Classes(null, "Kelas 11", teacher);
+		Classes class12 = new Classes("Kelas 11");
+		class12.setTeacher(teacher);
 		
 		dao.saveClasses(class12);
 	}

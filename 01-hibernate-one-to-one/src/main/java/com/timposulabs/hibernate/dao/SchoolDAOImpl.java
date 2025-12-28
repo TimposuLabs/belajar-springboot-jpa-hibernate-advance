@@ -29,6 +29,12 @@ public class SchoolDAOImpl implements SchoolDAO {
 	
 	@Override
 	@Transactional
+	public void updateClasses(Classes classes) {
+		entityManager.merge(classes);
+	}
+	
+	@Override
+	@Transactional
 	public void deleteClassesById(Integer id) {
 		entityManager.remove(entityManager.find(Classes.class, id));	
 	}

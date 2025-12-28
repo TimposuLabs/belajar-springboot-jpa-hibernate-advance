@@ -28,10 +28,8 @@ public class Classes {
 	public Classes() {		
 	}
 
-	public Classes(Integer id, String className, Teacher teacher) {
-		this.id = id;
+	public Classes(String className) {
 		this.className = className;
-		this.teacher = teacher;
 	}
 
 	public Integer getId() {

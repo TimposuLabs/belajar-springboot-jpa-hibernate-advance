@@ -8,5 +8,7 @@ public interface SchoolDAO {
 	
 	Classes findClassById(Integer id);
 	
+	void updateClasses(Classes classes);
+	
 	void deleteClassesById(Integer id);
 }
