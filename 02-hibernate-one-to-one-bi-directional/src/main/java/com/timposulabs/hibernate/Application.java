@@ -51,7 +51,7 @@ public class Application {
 	}
 	
 	private void findTeacher(SchoolDAO dao) {
-		Integer id = 2;
+		Integer id = 1;
 		Teacher teacher = dao.findTeacherById(id);
 		System.out.println("Teacher found = " + teacher);
 		System.out.println("Teacher Class detail = " + teacher.getClasses());
