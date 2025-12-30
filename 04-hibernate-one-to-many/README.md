@@ -13,7 +13,7 @@ Dalam aturan database relasional, `Foreign Key` (kolom kunci) selalu diletakkan 
 
 ### Contoh Implementasi Tabel
 
-* #### Sisi `Student` (Pemilik Relasi)
+#### * Sisi `Student` (Pemilik Relasi)
 
 Sisi ini yang mengelola kolom `class_id` di database.
 
@@ -32,7 +32,7 @@ public class Student {
 }
 ```
 
-* #### Sisi `Classes` (Yang Menggunakan `mappedBy`)
+#### * Sisi `Classes` (Yang Menggunakan `mappedBy`)
 
 Atribut `mappedBy` merujuk pada nama variabel `classes` yang ada di dalam class `Student`.
 
