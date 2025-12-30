@@ -40,7 +40,7 @@ public class Application {
 	}
 
 	private void deleteClasses(SchoolDAO dao) {
-		Integer id = 2;
+		Integer id = 1;
 		dao.deleteClassesById(id);
 		System.out.println("Classes deleted with id " + id);
 	}
@@ -52,9 +52,9 @@ public class Application {
 	}
 
 	private void createClasses(SchoolDAO dao) {
-		Teacher teacher = new Teacher(null, "Inti", "Astuti");
+		Teacher teacher = new Teacher("Inti", "Astuti");
 		
-		Classes class12 = new Classes(null, "Kelas 12", teacher);
+		Classes class12 = new Classes("Kelas 12", teacher);
 		
 		dao.saveClasses(class12);
 	}
