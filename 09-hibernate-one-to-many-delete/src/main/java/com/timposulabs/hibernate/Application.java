@@ -45,7 +45,7 @@ public class Application {
 //			
 //			updateStudent(dao);
 			
-			deleteClasses(dao);
+//			deleteClasses(dao);
 			
 			deleteStudent(dao);
 			
@@ -53,7 +53,7 @@ public class Application {
 	}
 
 	private void deleteStudent(SchoolDAO dao) {
-		int id = 3;
+		int id = 5;
 		dao.deleteStudentById(id);		
 	}
 
@@ -106,13 +106,13 @@ public class Application {
 	}
 
 	private void createClassWithStudent(SchoolDAO dao) {
-		Teacher teacher = new Teacher(null, "Hatake", "Kakashi");
+		Teacher teacher = new Teacher("Hatake", "Kakashi");
 		
-		Classes class10 = new Classes(null, "Kelas 10", teacher);
+		Classes class10 = new Classes("Kelas 10", teacher);
 		
-		Student naruto = new Student(null, "Uzumaki", "Naruto");
-		Student sasuke = new Student(null, "Uciha", "Sazuke");
-		Student sakura = new Student(null, "Haruno", "Sakura");
+		Student naruto = new Student("Uzumaki", "Naruto");
+		Student sasuke = new Student("Uciha", "Sazuke");
+		Student sakura = new Student("Haruno", "Sakura");
 		
 		class10.add(naruto);
 		class10.add(sasuke);
@@ -131,11 +131,11 @@ public class Application {
 	}
 
 	private void deleteClasses(SchoolDAO dao) {
-		Integer id = 4;
+		Integer id = 7;
 		dao.deleteClassesById(id);
 		System.out.println("Classes deleted with id " + id);
 	}
-	
+	 
 	private void findClasses(SchoolDAO dao) {
 		Integer id = 1;
 		Classes classes = dao.findClassById(id);
@@ -143,9 +143,9 @@ public class Application {
 	}
 
 	private void createClasses(SchoolDAO dao) {
-		Teacher teacher = new Teacher(null, "Inti", "Astuti");
+		Teacher teacher = new Teacher("Inti", "Astuti");
 		
-		Classes class12 = new Classes(null, "Kelas 12", teacher);
+		Classes class12 = new Classes("Kelas 12", teacher);
 		
 		dao.saveClasses(class12);
 	}
