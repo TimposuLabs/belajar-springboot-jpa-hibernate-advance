@@ -88,7 +88,6 @@ public class Application {
 		Classes classes = dao.findClassById(id);
 		
 		System.out.println("Kelas: " + classes);
-		System.out.println("Daftar siswa: " + classes.getStudents());	
 		
 		// find student by classes
 		List<Student> students = dao.findStudentByClassId(id);
