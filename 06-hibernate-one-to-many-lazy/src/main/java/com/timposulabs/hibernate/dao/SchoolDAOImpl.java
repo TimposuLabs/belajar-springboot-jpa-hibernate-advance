@@ -60,11 +60,11 @@ public class SchoolDAOImpl implements SchoolDAO {
 	@Transactional(readOnly = true)
 	public List<Student> findStudentByClassId(Integer id) {
 		TypedQuery<Student> query = entityManager.createQuery(
-					"FROM Student where classes.id = :data", Student.class);
+					"FROM Student WHERE classes.id = :data", Student.class);
 		query.setParameter("data", id);
 		
-		List<Student> student = query.getResultList();
+		List<Student> students = query.getResultList();
 		
-		return student;
+		return students;
 	}
 }
