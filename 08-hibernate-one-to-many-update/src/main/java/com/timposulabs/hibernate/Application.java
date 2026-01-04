@@ -48,7 +48,7 @@ public class Application {
 	}
 
 	private void updateStudent(SchoolDAO dao) {
-		int id = 3;
+		int id = 9;
 		
 		Student student = dao.findStudentById(id);
 		student.setFirstName("Rock");
@@ -57,7 +57,7 @@ public class Application {
 	}
 
 	private void updateClasses(SchoolDAO dao) {
-		int id = 4;
+		int id = 3;
 		
 		Classes classes = dao.findClassesByIdJoinFetch(id);
 		classes.setClassName("Kelas 12");
@@ -78,7 +78,6 @@ public class Application {
 		Classes classes = dao.findClassById(id);
 		
 		System.out.println("Kelas: " + classes);
-		System.out.println("Daftar siswa: " + classes.getStudents());	
 		
 		// find student by classes
 		List<Student> students = dao.findStudentByClassId(id);
@@ -96,13 +95,13 @@ public class Application {
 	}
 
 	private void createClassWithStudent(SchoolDAO dao) {
-		Teacher teacher = new Teacher(null, "Hatake", "Kakashi");
+		Teacher teacher = new Teacher("Hatake", "Kakashi");
 		
-		Classes class10 = new Classes(null, "Kelas 10", teacher);
+		Classes class10 = new Classes("Kelas 10", teacher);
 		
-		Student naruto = new Student(null, "Uzumaki", "Naruto");
-		Student sasuke = new Student(null, "Uciha", "Sazuke");
-		Student sakura = new Student(null, "Haruno", "Sakura");
+		Student naruto = new Student("Uzumaki", "Naruto");
+		Student sasuke = new Student("Uciha", "Sazuke");
+		Student sakura = new Student("Haruno", "Sakura");
 		
 		class10.add(naruto);
 		class10.add(sasuke);
@@ -133,9 +132,9 @@ public class Application {
 	}
 
 	private void createClasses(SchoolDAO dao) {
-		Teacher teacher = new Teacher(null, "Inti", "Astuti");
+		Teacher teacher = new Teacher("Inti", "Astuti");
 		
-		Classes class12 = new Classes(null, "Kelas 12", teacher);
+		Classes class12 = new Classes("Kelas 12", teacher);
 		
 		dao.saveClasses(class12);
 	}

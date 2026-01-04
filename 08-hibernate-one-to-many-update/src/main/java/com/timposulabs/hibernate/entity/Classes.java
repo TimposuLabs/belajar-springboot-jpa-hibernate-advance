@@ -39,8 +39,7 @@ public class Classes {
 	public Classes() {		
 	}
 
-	public Classes(Integer id, String className, Teacher teacher) {
-		this.id = id;
+	public Classes(String className, Teacher teacher) {
 		this.className = className;
 		this.teacher = teacher;
 	}
