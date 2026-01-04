@@ -29,8 +29,7 @@ public class Grade {
 
 	public Grade() { }
 	
-	public Grade(Integer id, String subjectName, Double score) {
-		this.id = id;
+	public Grade(String subjectName, Double score) {
 		this.subjectName = subjectName;
 		this.score = score;
 	}
