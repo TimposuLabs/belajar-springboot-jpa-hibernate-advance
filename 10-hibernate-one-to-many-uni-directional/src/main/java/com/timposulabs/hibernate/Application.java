@@ -56,11 +56,11 @@ public class Application {
 	}
 
 	private void createStudentWithGrade(SchoolDAO dao) {
-		Student student = new Student("Shino", "Aburame");
+		Student student = new Student("Itachi", "Uciha");
 		
-		student.addGrade(new Grade("Matematika", 80.5));
-		student.addGrade(new Grade("Pendidikan Jasmani", 87.5));
-		student.addGrade(new Grade("Biologi", 90.2));
+		student.addGrade(new Grade("Matematika", 98.5));
+		student.addGrade(new Grade("Pendidikan Jasmani", 99.5));
+		student.addGrade(new Grade("Biologi", 85.2));
 	
 		dao.saveStudentWithGrade(student);
 		
