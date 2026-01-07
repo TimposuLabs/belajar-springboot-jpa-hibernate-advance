@@ -137,11 +137,6 @@ public class SchoolDAOImpl implements SchoolDAO {
 	@Transactional
 	public void saveStudent(Student student) {
 		entityManager.merge(student); // Menggunakan merge lebih aman untuk relasi Many to Many
-	}
+	}	
 	
-	@Override
-	@Transactional
-	public void saveCourse(Course course) {
-		entityManager.merge(course); // Menggunakan merge lebih aman untuk relasi Many to Many
-	}
 }

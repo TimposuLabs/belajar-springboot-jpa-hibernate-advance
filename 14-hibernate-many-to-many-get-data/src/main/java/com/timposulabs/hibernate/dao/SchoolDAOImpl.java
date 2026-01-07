@@ -136,13 +136,7 @@ public class SchoolDAOImpl implements SchoolDAO {
 	@Override
 	@Transactional
 	public void saveStudent(Student student) {
-		entityManager.persist(student);
-	}
-	
-	@Override
-	@Transactional
-	public void saveCourse(Course course) {
-		entityManager.persist(course);
+		entityManager.merge(student);
 	}
 	
 	@Override
