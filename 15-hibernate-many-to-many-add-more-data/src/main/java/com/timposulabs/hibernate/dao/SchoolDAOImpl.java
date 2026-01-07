@@ -140,12 +140,6 @@ public class SchoolDAOImpl implements SchoolDAO {
 	}
 	
 	@Override
-	@Transactional
-	public void saveCourse(Course course) {
-		entityManager.persist(course);
-	}
-	
-	@Override
 	@Transactional(readOnly = true)
 	public Student findStudentAndCourseByStudentId(Integer id) {
 		TypedQuery<Student> query = entityManager.createQuery(

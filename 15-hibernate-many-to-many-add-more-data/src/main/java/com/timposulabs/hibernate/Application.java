@@ -133,9 +133,9 @@ public class Application {
 	private void createStudentWithGrade(SchoolDAO dao) {
 		Student student = new Student("Shino", "Aburame");
 		
-		student.addGrade(new Grade(null, "Matematika", 80.5));
-		student.addGrade(new Grade(null, "Pendidikan Jasmani", 87.5));
-		student.addGrade(new Grade(null, "Biologi", 90.2));
+		student.addGrade(new Grade("Matematika", 80.5));
+		student.addGrade(new Grade("Pendidikan Jasmani", 87.5));
+		student.addGrade(new Grade("Biologi", 90.2));
 	
 		dao.saveStudentWithGrade(student);
 		
@@ -180,7 +180,6 @@ public class Application {
 		Classes classes = dao.findClassById(id);
 		
 		System.out.println("Kelas: " + classes);
-		System.out.println("Daftar siswa: " + classes.getStudents());	
 		
 		// find student by classes
 		List<Student> students = dao.findStudentByClassId(id);
@@ -198,9 +197,9 @@ public class Application {
 	}
 
 	private void createClassWithStudent(SchoolDAO dao) {
-		Teacher teacher = new Teacher(null, "Hatake", "Kakashi");
+		Teacher teacher = new Teacher("Hatake", "Kakashi");
 		
-		Classes class10 = new Classes(null, "Kelas 10", teacher);
+		Classes class10 = new Classes("Kelas 10", teacher);
 		
 		Student naruto = new Student("Uzumaki", "Naruto");
 		Student sasuke = new Student("Uciha", "Sazuke");
@@ -235,9 +234,9 @@ public class Application {
 	}
 
 	private void createClasses(SchoolDAO dao) {
-		Teacher teacher = new Teacher(null, "Inti", "Astuti");
+		Teacher teacher = new Teacher("Inti", "Astuti");
 		
-		Classes class12 = new Classes(null, "Kelas 12", teacher);
+		Classes class12 = new Classes("Kelas 12", teacher);
 		
 		dao.saveClasses(class12);
 	}

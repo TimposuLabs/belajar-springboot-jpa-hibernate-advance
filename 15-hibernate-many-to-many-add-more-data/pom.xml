@@ -9,9 +9,9 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.timposulabs</groupId>
-	<artifactId>15-hibernate-many-to-many-get-data</artifactId>
+	<artifactId>15-hibernate-many-to-many-add-more-data</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>15-hibernate-many-to-many-get-data</name>
+	<name>15-hibernate-many-to-many-add-more-data</name>
 	<description>Demo project for Spring Boot</description>
 	<url/>
 	<licenses>
