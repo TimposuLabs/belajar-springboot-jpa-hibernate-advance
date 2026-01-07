@@ -37,8 +37,6 @@ public interface SchoolDAO {
 	
 	void saveStudent(Student student);
 	
-	void saveCourse(Course course);
-	
 	Student findStudentAndCourseByStudentId(Integer id);
 	
 	Course findCourseAndStudentByCourseId(Integer id);
