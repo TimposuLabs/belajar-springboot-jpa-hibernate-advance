@@ -39,8 +39,8 @@ public class Student {
 	
 	@OneToMany(
 			fetch = FetchType.LAZY,
-			mappedBy = "student",
 			cascade = CascadeType.ALL)
+	@JoinColumn(name = "student_id") // FK yang akan dibuat di tabel 'grade'
 	private List<Grade> grades = new ArrayList<>();
 	
 	@ManyToMany(
@@ -106,10 +106,6 @@ public class Student {
 		}
 		
 		grades.add(grade);
-		
-		if (grade != null) {
-			grade.setStudent(this);
-		}
 	}
 	
 	public Set<Course> getCourses() {

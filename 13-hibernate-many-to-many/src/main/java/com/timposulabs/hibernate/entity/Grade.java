@@ -5,8 +5,6 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 @Entity
@@ -23,14 +21,9 @@ public class Grade {
 	@Column(name = "score")
 	private Double score;
 	
-	@ManyToOne
-	@JoinColumn(name = "student_id")
-	private Student student;
-
 	public Grade() { }
 	
-	public Grade(Integer id, String subjectName, Double score) {
-		this.id = id;
+	public Grade(String subjectName, Double score) {
 		this.subjectName = subjectName;
 		this.score = score;
 	}
@@ -57,14 +50,6 @@ public class Grade {
 
 	public void setScore(Double score) {
 		this.score = score;
-	}
-
-	public Student getStudent() {
-		return student;
-	}
-
-	public void setStudent(Student student) {
-		this.student = student;
 	}
 
 	@Override

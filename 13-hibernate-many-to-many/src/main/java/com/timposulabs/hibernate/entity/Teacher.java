@@ -29,8 +29,7 @@ public class Teacher {
 	public Teacher() {
 	}
 
-	public Teacher(Integer id, String firstName, String lastName) {
-		this.id = id;
+	public Teacher(String firstName, String lastName) {
 		this.firstName = firstName;
 		this.lastName = lastName;
 	}
