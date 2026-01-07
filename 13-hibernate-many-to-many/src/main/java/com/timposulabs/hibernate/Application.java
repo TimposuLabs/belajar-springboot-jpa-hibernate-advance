@@ -63,7 +63,7 @@ public class Application {
 	}
 
 	private void createStudentAndCourse(SchoolDAO dao) {
-		Student student1 = new Student("Abu", "Nawas");
+		Student student1 = new Student("Abu", "Jahal");
 		
 		Course course1 = new Course("Bahasa Arab");
 		Course course2 = new Course("Sejarah");
